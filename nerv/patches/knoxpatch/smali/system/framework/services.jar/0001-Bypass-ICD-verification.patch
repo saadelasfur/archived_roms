@@ -1,25 +1,22 @@
-From e851a201ce7f0ae2cc2773d7aeac027e99580e0e Mon Sep 17 00:00:00 2001
+From 2fb43f70b3739afb53f49c6a3e903bf223350a43 Mon Sep 17 00:00:00 2001
 From: BlackMesa123 <giangrecosalvo9@gmail.com>
 Date: Mon, 27 Nov 2023 22:06:01 +0100
 Subject: [PATCH] Bypass ICD verification
 
 ---
- .../samsung/android/security/keystore/AttestParameterSpec.smali | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-index f8ce48d1..081e6da7 100644
+index b28530e4..ffa231bd 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-@@ -145,7 +145,7 @@
- .method public isVerifiableIntegrity()Z
-     .locals 0
+@@ -69,6 +69,8 @@
  
--    iget-boolean p0, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mVerifiableIntegrity:Z
-+    const/4 p0, 0x1
+     iput-boolean p1, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mDeviceAttestation:Z
  
-     return p0
- .end method
++    const/4 p2, 0x1
++
+     iput-boolean p2, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mVerifiableIntegrity:Z
+ 
+     iput-boolean p1, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mDevicePropertiesAttestationIncluded:Z
 -- 
 2.46.0
 

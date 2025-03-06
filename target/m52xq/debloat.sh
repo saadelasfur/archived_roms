@@ -41,12 +41,12 @@ SYSTEM_DEBLOAT+="
 system/bin/dhkprov
 system/bin/qchdcpkprov
 system/etc/init/dhkprov.rc
-system/lib64/vendor.samsung.hardware.security.hdcp.keyprovisioning@1.0.so
+system/lib64/vendor.samsung.hardware.security.hdcp.keyprovisioning-V1-ndk.so
 "
 
 # GameDriver
 SYSTEM_DEBLOAT+="
-system/priv-app/GameDriver-SM8550
+system/priv-app/GameDriver-SM8750
 "
 
 # Camera SDK

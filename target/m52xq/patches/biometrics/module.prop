@@ -1,0 +1,4 @@
+id=biometrics
+name=HAL3 face biometrics
+author=saadelasfur
+description=Upstream face biometrics to HAL3.

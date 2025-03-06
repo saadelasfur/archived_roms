@@ -36,7 +36,7 @@ fi
 case "$1" in
     "nerv/patches/mass_cam")
         MODULE="$1"
-        FW="SM-S711B/EUX/358615311234564"
+        FW="SM-S721B/EUX/350009211234569"
         BLOBS="$(find "$SRC_DIR/nerv/patches/mass_cam/system" -type f | sed "s.$SRC_DIR/nerv/patches/mass_cam.system.")"
         ;;
     "nerv/patches/vndk/30")

@@ -88,6 +88,22 @@ EXTRACT_OS_PARTITIONS()
             lpdump "super.img" > "lpdump" && rm "super.img"
         fi
 
+        if ls *_a.img &> /dev/null; then
+            for img in *_a.img
+            do
+                local PARTITION_BASE="${img%_a.img}"
+                local PARTITION_IMG="${PARTITION_BASE}.img"
+                mv "$img" "$PARTITION_IMG"
+            done
+        fi
+
+        if ls *_b.img &> /dev/null; then
+            for img in *_b.img
+            do
+                rm "$img"
+            done
+        fi
+
         [ -d "tmp_out" ] && mountpoint -q "tmp_out" && sudo umount "tmp_out"
         mkdir -p "tmp_out"
         for img in *.img

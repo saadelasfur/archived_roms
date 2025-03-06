@@ -2,6 +2,14 @@ name: Build
 
 on:
   workflow_dispatch:
+    inputs:
+      upload:
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - true
+          - false
 
 jobs:
   build:
@@ -36,7 +44,7 @@ jobs:
         run: |
           sudo apt update
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            attr ccache clang ffmpeg golang \
+            attr ccache clang ffmpeg golang jq \
             libbrotli-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
             libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp
           sudo modprobe erofs f2fs
@@ -81,3 +89,16 @@ jobs:
         run: |
           source ./buildenv.sh m52xq
           ./scripts/make_rom.sh
+
+      - name: Upload to GoFile
+        if: github.event.inputs.upload == 'true'
+        run: |
+          ZIP_FILE=$(ls out/NERV*.zip | head -n 1)
+          SERVER=$(curl -s https://api.gofile.io/servers | jq -r ".data.servers[0].name")
+          RESPONSE=$(curl -# -F "file=@$ZIP_FILE" "https://${SERVER}.gofile.io/uploadFile")
+          LINK=$(echo "$RESPONSE" | jq -r ".data.downloadPage")
+          echo "LINK=$LINK" >> "$GITHUB_ENV"
+
+      - name: Print Download URL
+        if: github.event.inputs.upload == 'true'
+        run: echo "${{ env.LINK }}"

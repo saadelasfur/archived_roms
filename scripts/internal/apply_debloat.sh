@@ -39,6 +39,24 @@ DO_DEBLOAT()
     fi
 }
 
+DO_PRISM_DEBLOAT()
+{
+    local PARTITION="$1"
+    local FILE="$2"
+
+    local FILE_PATH="$WORK_DIR/$PARTITION/$FILE"
+    if [ -e "$FILE_PATH" ]; then
+        echo "Debloating /$PARTITION/$FILE"
+        rm -rf "$FILE_PATH"
+
+        FILE="$(echo -n "$FILE" | sed 's/\//\\\//g')"
+        sed -i "/$PARTITION\/$FILE/d" "$WORK_DIR/configs/fs_config-$PARTITION"
+
+        FILE="$(echo -n "$FILE" | sed 's/\./\\\\\./g')"
+        sed -i "/$PARTITION\/$FILE/d" "$WORK_DIR/configs/file_context-$PARTITION"
+    fi
+}
+
 source "$SRC_DIR/nerv/debloat.sh"
 [ -f "$SRC_DIR/target/$TARGET_CODENAME/debloat.sh" ] \
     && source "$SRC_DIR/target/$TARGET_CODENAME/debloat.sh"
@@ -62,6 +80,12 @@ for f in $SYSTEM_EXT_DEBLOAT; do
 done
 for f in $VENDOR_DEBLOAT; do
     DO_DEBLOAT "vendor" "$f"
+done
+for f in $OPTICS_DEBLOAT; do
+    DO_DEBLOAT "optics" "$f"
+done
+for f in $PRISM_DEBLOAT; do
+    DO_PRISM_DEBLOAT "prism" "$f"
 done
 
 exit 0

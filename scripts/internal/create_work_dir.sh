@@ -117,6 +117,25 @@ COPY_TARGET_FIRMWARE()
     done
 }
 
+COPY_SOURCE_CSC()
+{
+    local MODEL
+    local REGION
+    MODEL=$(echo -n "$SOURCE_FIRMWARE" | cut -d "/" -f 1)
+    REGION=$(echo -n "$SOURCE_FIRMWARE" | cut -d "/" -f 2)
+
+    local COMMON_FOLDERS="optics prism"
+    for folder in $COMMON_FOLDERS
+    do
+        if [ ! -d "$WORK_DIR/$folder" ]; then
+            mkdir -p "$WORK_DIR/$folder"
+            cp -a --preserve=all "$FW_DIR/${MODEL}_${REGION}/$folder" "$WORK_DIR"
+            cp --preserve=all "$FW_DIR/${MODEL}_${REGION}/file_context-$folder" "$WORK_DIR/configs"
+            cp --preserve=all "$FW_DIR/${MODEL}_${REGION}/fs_config-$folder" "$WORK_DIR/configs"
+        fi
+    done
+}
+
 COPY_TARGET_KERNEL()
 {
     local MODEL
@@ -142,6 +161,7 @@ mkdir -p "$WORK_DIR"
 mkdir -p "$WORK_DIR/configs"
 COPY_SOURCE_FIRMWARE
 COPY_TARGET_FIRMWARE
+COPY_SOURCE_CSC
 COPY_TARGET_KERNEL
 
 exit 0

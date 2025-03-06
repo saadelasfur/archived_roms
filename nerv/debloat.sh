@@ -48,6 +48,20 @@ bin/install-recovery.sh
 etc/init/vendor_flash_recovery.rc
 "
 
+# Vendor sepolicy version
+VENDOR_DEBLOAT+="
+etc/selinux/vendor_sepolicy_version
+"
+
+# Prism debloat
+PRISM_DEBLOAT+="
+app
+media
+preload
+priv-app
+sipdb/SwiftKey
+"
+
 # .odex files
 PRODUCT_DEBLOAT+="
 app/AssistantShell/oat

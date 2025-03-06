@@ -182,6 +182,115 @@ EXTRACT_OS_PARTITIONS()
     cd "$PDR"
 }
 
+EXTRACT_CSC_PARTITIONS()
+{
+    local PDR
+    PDR="$(pwd)"
+
+    local SHOULD_EXTRACT=false
+
+    echo "- Extracting CSC partitions..."
+    cd "$FW_DIR/${MODEL}_${REGION}"
+
+    local CSC_PARTITIONS="optics prism"
+    for partition in $CSC_PARTITIONS
+    do
+        [ ! -d "$partition" ] && SHOULD_EXTRACT=true
+    done
+
+    if $SHOULD_EXTRACT; then
+        for partition in $CSC_PARTITIONS
+        do
+            tar xf "$CSC_TAR" "${partition}.img.lz4"
+            if [ -f "${partition}.img.lz4" ]; then
+                lz4 -d -q --rm "${partition}.img.lz4" "${partition}.img.sparse"
+                simg2img "${partition}.img.sparse" "${partition}.img" && rm "${partition}.img.sparse"
+            else
+                echo "Partition ${partition}.img.lz4 not found in CSC_TAR"
+                continue
+            fi
+        done
+
+        [ -d "tmp_out" ] && mountpoint -q "tmp_out" && sudo umount "tmp_out"
+        mkdir -p "tmp_out"
+        for img in optics.img prism.img
+        do
+            if [ ! -f "$img" ]; then
+                echo "Partition $img not found, skipping..."
+                continue
+            fi
+
+            local PREFIX=""
+            local PARTITION="${img%.img}"
+
+            case "$(GET_IMG_FS_TYPE "$img")" in
+                "erofs")
+                    echo "Extracting $img"
+                    PREFIX=""
+                    [ -d "$PARTITION" ] && rm -rf "$PARTITION"
+                    mkdir -p "$PARTITION"
+                    fuse.erofs "$img" "tmp_out" &>/dev/null
+                    cp -a --preserve=all tmp_out/* "$PARTITION"
+                    ;;
+                "f2fs" | "ext4")
+                    echo "Extracting $img"
+                    PREFIX="sudo"
+                    [ -d "$PARTITION" ] && rm -rf "$PARTITION"
+                    mkdir -p "$PARTITION"
+                    $PREFIX mount -o ro "$img" "tmp_out"
+                    $PREFIX cp -a --preserve=all tmp_out/* "$PARTITION"
+                    for i in $($PREFIX find "$PARTITION")
+                    do
+                        $PREFIX chown -h "$(whoami)":"$(whoami)" "$i"
+                    done
+                    [[ -e "$PARTITION/lost+found" ]] && rm -rf "$PARTITION/lost+found"
+                    ;;
+                *)
+                    echo "Unsupported filesystem for $img, skipping..."
+                    continue
+                    ;;
+            esac
+
+            echo "Generating fs_config/file_context for $img"
+            [ -f "file_context-$PARTITION" ] && rm "file_context-$PARTITION"
+            [ -f "fs_config-$PARTITION" ] && rm "fs_config-$PARTITION"
+            while read -r i; do
+                {
+                    echo -n "$i "
+                    $PREFIX getfattr -n security.selinux --only-values -h "$i"
+                    echo ""
+                } >> "file_context-$PARTITION"
+
+                case "$i" in
+                    *"run-as" | *"simpleperf_app_runner")
+                        CAPABILITIES="0xc0"
+                        ;;
+                    *)
+                        CAPABILITIES="0x0"
+                        ;;
+                esac
+                $PREFIX stat -c "%n %u %g %a capabilities=$CAPABILITIES" "$i" >> "fs_config-$PARTITION"
+            done <<< "$($PREFIX find "tmp_out")"
+
+            sed -i "s/tmp_out/\/$PARTITION/g" "file_context-$PARTITION"
+            sed -i "s/tmp_out / /g" "fs_config-$PARTITION" \
+                && sed -i "s/tmp_out/$PARTITION/g" "fs_config-$PARTITION"
+
+            sed -i "s/\x0//g" "file_context-$PARTITION" \
+                && sed -i 's/\./\\./g' "file_context-$PARTITION" \
+                && sed -i 's/\+/\\+/g' "file_context-$PARTITION" \
+                && sed -i 's/\[/\\[/g' "file_context-$PARTITION"
+
+            $PREFIX umount "tmp_out"
+            rm "$img"
+        done
+
+        rm -r "tmp_out"
+    fi
+
+    cd "$PDR"
+}
+
 EXTRACT_AVB_BINARIES()
 {
     local PDR
@@ -206,10 +315,12 @@ EXTRACT_ALL()
 {
     BL_TAR=$(find "$ODIN_DIR/${MODEL}_${REGION}" -name "BL*")
     AP_TAR=$(find "$ODIN_DIR/${MODEL}_${REGION}" -name "AP*")
+    CSC_TAR=$(find "$ODIN_DIR/${MODEL}_${REGION}" -name "CSC*")
 
     mkdir -p "$FW_DIR/${MODEL}_${REGION}"
     EXTRACT_KERNEL_BINARIES
     EXTRACT_OS_PARTITIONS
+    EXTRACT_CSC_PARTITIONS
     EXTRACT_AVB_BINARIES
 
     cp --preserve=all "$ODIN_DIR/${MODEL}_${REGION}/.downloaded" "$FW_DIR/${MODEL}_${REGION}/.extracted"

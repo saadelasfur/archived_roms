@@ -255,6 +255,8 @@ GENERATE_UPDATER_SCRIPT()
     local HAS_DTBO=false
     local HAS_INIT_BOOT=false
     local HAS_VENDOR_BOOT=false
+    local HAS_OPTICS=false
+    local HAS_PRISM=false
     local HAS_SUPER_EMPTY=false
     local HAS_SYSTEM=false
     local HAS_VENDOR=false
@@ -270,6 +272,8 @@ GENERATE_UPDATER_SCRIPT()
     [ -f "$TMP_DIR/dtbo.img" ] && HAS_DTBO=true
     [ -f "$TMP_DIR/init_boot.img" ] && HAS_INIT_BOOT=true
     [ -f "$TMP_DIR/vendor_boot.img" ] && HAS_VENDOR_BOOT=true
+    [ -f "$TMP_DIR/optics.img" ] && HAS_OPTICS=true
+    [ -f "$TMP_DIR/prism.img" ] && HAS_PRISM=true
     [ -f "$TMP_DIR/super_empty.img" ] && HAS_SUPER_EMPTY=true
     [ -f "$TMP_DIR/system.new.dat.br" ] && HAS_SYSTEM=true
     [ -f "$TMP_DIR/vendor.new.dat.br" ] && HAS_VENDOR=true && PARTITION_COUNT=$((PARTITION_COUNT + 1))
@@ -396,6 +400,18 @@ GENERATE_UPDATER_SCRIPT()
             echo -n "$TARGET_BOOT_DEVICE_PATH"
             echo    '/boot");'
         fi
+        if $HAS_OPTICS; then
+            echo    'ui_print("Installing optics image...");'
+            echo -n 'package_extract_file("optics.img", "'
+            echo -n "$TARGET_BOOT_DEVICE_PATH"
+            echo    '/optics");'
+        fi
+        if $HAS_PRISM; then
+            echo    'ui_print("Installing prism image...");'
+            echo -n 'package_extract_file("prism.img", "'
+            echo -n "$TARGET_BOOT_DEVICE_PATH"
+            echo    '/prism");'
+        fi
 
         if $HAS_POST_INSTALL; then
             cat "$SRC_DIR/target/$TARGET_CODENAME/postinstall.edify"
@@ -430,7 +446,18 @@ while read -r i; do
     bash "$SRC_DIR/scripts/build_fs_image.sh" "$TARGET_OS_FILE_SYSTEM+sparse" "$WORK_DIR/$PARTITION" \
         "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
     mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
-done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d)"
+done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d ! -name "optics" ! -name "prism")"
+
+while read -r i; do
+    PARTITION=$(basename "$i")
+    [ -f "$TMP_DIR/$PARTITION.img" ] && rm -f "$TMP_DIR/$PARTITION.img"
+    [ -f "$WORK_DIR/$PARTITION.img" ] && rm -f "$WORK_DIR/$PARTITION.img"
+
+    echo "Building $PARTITION.img"
+    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4" "$WORK_DIR/$PARTITION" \
+        "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
+    mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
+done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d \( -name "optics" -o -name "prism" \))"
 
 echo "Building super_empty.img"
 [ -f "$TMP_DIR/super_empty.img" ] && rm -f "$TMP_DIR/super_empty.img"
@@ -444,6 +471,8 @@ while read -r i; do
     PARTITION="$(basename "$i" | sed "s/.img//g")"
 
     [[ "$PARTITION" == "super_empty" ]] && continue
+    [[ "$PARTITION" == "optics" ]] && continue
+    [[ "$PARTITION" == "prism" ]] && continue
 
     if [ -f "$TMP_DIR/$PARTITION.new.dat" ] || [ -f "$TMP_DIR/$PARTITION.new.dat.br" ]; then
         rm -f "$TMP_DIR/$PARTITION.new.dat" \

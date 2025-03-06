@@ -117,7 +117,18 @@ while read -r i; do
     bash "$SRC_DIR/scripts/build_fs_image.sh" "$TARGET_OS_FILE_SYSTEM" "$WORK_DIR/$PARTITION" \
         "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
     mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
-done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d)"
+done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d ! -name "optics" ! -name "prism")"
+
+while read -r i; do
+    PARTITION=$(basename "$i")
+    [ -f "$TMP_DIR/$PARTITION.img" ] && rm -f "$TMP_DIR/$PARTITION.img"
+    [ -f "$WORK_DIR/$PARTITION.img" ] && rm -f "$WORK_DIR/$PARTITION.img"
+
+    echo "Building $PARTITION.img"
+    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4" "$WORK_DIR/$PARTITION" \
+        "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
+    mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
+done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d \( -name "optics" -o -name "prism" \))"
 
 echo "Building super.img"
 [ -f "$TMP_DIR/super.img" ] && rm -f "$TMP_DIR/super.img"

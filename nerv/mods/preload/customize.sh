@@ -3,7 +3,7 @@ SKIPUNZIP=1
 # [
 GET_GALAXY_STORE_DOWNLOAD_URL()
 {
-    echo "$(curl -L -s "https://vas.samsungapps.com/stub/stubDownload.as?appId=$1&deviceId=SM-S911B&mcc=262&mnc=01&csc=EUX&sdkVer=34&extuk=0191d6627f38685f&pd=0" \
+    echo "$(curl -L -s "https://vas.samsungapps.com/stub/stubDownload.as?appId=$1&deviceId=SM-S931B&mcc=505&mnc=03&csc=EUX&sdkVer=35&extuk=a59839d085b95518&pd=0" \
         | grep 'downloadURI' | cut -d ">" -f 2 | sed -e 's/<!\[CDATA\[//g; s/\]\]//g')"
 }
 
@@ -18,17 +18,10 @@ DOWNLOAD_APK()
 }
 # ]
 
-# Patched GoodLock Manager @corsicanu
-# https://github.com/corsicanu/goodlock_dump
-DOWNLOAD_APK "https://github.com/corsicanu/goodlock_dump/raw/main/GoodLock_patched.apk" \
-    "GoodLock/GoodLock.apk"
-
-# Samsung Internet Browser
-# https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser
-if [[ "$TARGET_CODENAME" != "a71" ]]; then
-    DOWNLOAD_APK "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.sbrowser")" \
-        "SBrowser/SBrowser.apk"
-fi
+# Samsung Messages
+# https://play.google.com/store/apps/details?id=com.samsung.android.messaging
+DOWNLOAD_APK "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.messaging")" \
+    "Messages/Messages.apk"
 
 sed -i "/system\/preload/d" "$WORK_DIR/configs/fs_config-system" \
     && sed -i "/system\/preload/d" "$WORK_DIR/configs/file_context-system"

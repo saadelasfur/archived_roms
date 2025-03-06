@@ -22,13 +22,13 @@ ROM_VERSION+="-$(git rev-parse --short HEAD)"
 # Source ROM firmware
 case "$TARGET_SINGLE_SYSTEM_IMAGE" in
     # Qualcomm
-    "qssi")
-        # Galaxy S23 (One UI 6.1.1)
-        SOURCE_FIRMWARE="SM-S911B/EUX/352404911234563"
+    "qssi_64")
+        # Galaxy S25 (One UI 7)
+        SOURCE_FIRMWARE="SM-S931B/EUX/350466671872843"
         SOURCE_EXTRA_FIRMWARES=()
-        SOURCE_API_LEVEL=34
-        SOURCE_PRODUCT_FIRST_API_LEVEL=33
-        SOURCE_VNDK_VERSION=33
+        SOURCE_API_LEVEL=35
+        SOURCE_PRODUCT_FIRST_API_LEVEL=35
+        SOURCE_VNDK_VERSION=35
         SOURCE_HAS_SYSTEM_EXT=true
         # SEC Product Feature
         SOURCE_HAS_MASS_CAMERA_APP=false

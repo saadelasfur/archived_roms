@@ -3,7 +3,7 @@ name: Update prebuilt blobs
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "0 0 * * *"
 
 jobs:
   update:
@@ -13,46 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - module: "Knox'nt blobs"
-            path: "unica/patches/deknox"
           - module: "Low-end Samsung Camera app"
-            path: "unica/patches/mass_cam"
-          - module: "Non-eSE blobs"
-            path: "unica/patches/nfc"
-          - module: "Optical FOD blobs"
-            path: "unica/patches/product_feature/fingerprint/optical_fod"
-          - module: "Side fingerprint sensor blobs"
-            path: "unica/patches/product_feature/fingerprint/side_fp"
-          - module: "Multi resolution blobs"
-            path: "unica/patches/product_feature/resolution"
-          - module: "Ultra device blobs"
-            path: "unica/patches/ultra"
-          - module: "UWB blobs"
-            path: "unica/patches/uwb"
+            path: "nerv/patches/mass_cam"
           - module: "VNDK 30 apex"
-            path: "unica/patches/vndk/30"
-          - module: "VNDK 31 apex"
-            path: "unica/patches/vndk/31"
-          - module: "VNDK 33 apex"
-            path: "unica/patches/vndk/33"
-          - module: "Samsung China apps"
-            path: "unica/mods/china"
-          - module: "Eureka blobs"
-            path: "unica/mods/eureka"
-          - module: "(a71) OS proprietary blobs"
-            path: "target/a71/patches/stock_blobs"
-          - module: "(dm1q) China firmware blobs"
-            path: "target/dm1q/patches/china"
-          - module: "(dm2q) China firmware blobs"
-            path: "target/dm2q/patches/china"
-          - module: "(dm3q) China firmware blobs"
-            path: "target/dm3q/patches/china"
-          - module: "(m52xq) OS proprietary blobs"
-            path: "target/m52xq/patches/stock_blobs"
-          - module: "(r8q) OS proprietary blobs"
-            path: "target/r8q/patches/stock_blobs"
-          - module: "(r8q) /vendor proprietary blobs"
-            path: "target/r8q/patches/vendor"
+            path: "nerv/patches/vndk/30"
 
     steps:
       - name: Checkout repo
@@ -86,8 +50,6 @@ jobs:
           sudo modprobe erofs f2fs
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > unica/security/unica_platform.pk8
-          echo -n "${{ secrets.PLATFORM_KEY_PEM }}" | base64 --decode > unica/security/unica_platform.x509.pem
 
       - name: Set up JDK 11
         uses: actions/setup-java@v4
@@ -102,11 +64,11 @@ jobs:
           node-version: 'latest'
 
       - name: Build dependencies
-        run: source ./buildenv.sh a52sxq
+        run: source ./buildenv.sh m52xq
 
       - name: Update prebuilt blobs
         run: |
-          source ./buildenv.sh a52sxq
+          source ./buildenv.sh m52xq
           ./scripts/internal/update_prebuilt_blobs.sh ${{ matrix.path }}
           echo "PDA_BUILD=$(cat ./${{ matrix.path }}/.current | cut -d "/" -f 1)" >> $GITHUB_ENV
 

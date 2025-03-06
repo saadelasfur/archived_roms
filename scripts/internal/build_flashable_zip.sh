@@ -54,9 +54,9 @@ PRINT_HEADER()
     echo    'ui_print(" ");'
     echo    'ui_print("****************************************");'
     echo -n 'ui_print("'
-    echo -n "UN1CA $ROM_VERSION for $TARGET_NAME"
+    echo -n "NERV $ROM_VERSION for $TARGET_NAME"
     echo    '");'
-    echo    'ui_print("Coded by salvo_giangri @XDAforums");'
+    echo    'ui_print("HUGE thanks to salvo_giangri @XDAforums");'
     echo    'ui_print("****************************************");'
     echo -n 'ui_print("'
     echo -n "One UI version: $ONEUI_VERSION"
@@ -409,32 +409,15 @@ GENERATE_UPDATER_SCRIPT()
     true
 }
 
-GENERATE_BUILD_INFO()
-{
-    local BUILD_INFO_FILE="$TMP_DIR/build_info.txt"
-
-    [ -f "$BUILD_INFO_FILE" ] && rm -f "$BUILD_INFO_FILE"
-    touch "$BUILD_INFO_FILE"
-    {
-        echo "device=$TARGET_CODENAME"
-        echo "version=$ROM_VERSION"
-        echo "timestamp=$ROM_BUILD_TIMESTAMP"
-        echo "security_patch_version=$(GET_PROP "ro.build.version.security_patch" "$WORK_DIR/system/system/build.prop")"
-    } >> "$BUILD_INFO_FILE"
-
-    true
-}
-
-FILE_NAME="UN1CA_${ROM_VERSION}_$(date +%Y%m%d)_${TARGET_CODENAME}"
+FILE_NAME="NERV_${ROM_VERSION}_$(date +%Y%m%d)_${TARGET_CODENAME}"
 CERT_NAME="aosp_testkey"
-$ROM_IS_OFFICIAL && [ -f "$SRC_DIR/unica/security/unica_ota.pk8" ] && CERT_NAME="unica_ota"
 # ]
 
 echo "Set up tmp dir"
 mkdir -p "$TMP_DIR"
 [ -d "$TMP_DIR/META-INF/com/google/android" ] && rm -rf "$TMP_DIR/META-INF/com/google/android"
 mkdir -p "$TMP_DIR/META-INF/com/google/android"
-cp --preserve=all "$SRC_DIR/unica/flashable-zip/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
+cp --preserve=all "$SRC_DIR/nerv/flashable-zip/updater" "$TMP_DIR/META-INF/com/google/android/update-binary"
 
 while read -r i; do
     PARTITION=$(basename "$i")
@@ -487,18 +470,15 @@ done <<< "$(find "$WORK_DIR/kernel" -mindepth 1 -maxdepth 1 -type f -name "*.img
 echo "Generating updater-script"
 GENERATE_UPDATER_SCRIPT
 
-echo "Generate build_info.txt"
-GENERATE_BUILD_INFO
-
 echo "Creating zip"
 [ -f "$OUT_DIR/rom.zip" ] && rm -f "$OUT_DIR/rom.zip"
 cd "$TMP_DIR" ; zip -rq ../rom.zip ./* ; cd - &> /dev/null
 
 echo "Signing zip"
-[ -f "$OUT_DIR/$FILE_NAME-sign.zip" ] && rm -f "$OUT_DIR/$FILE_NAME-sign.zip"
+[ -f "$OUT_DIR/$FILE_NAME.zip" ] && rm -f "$OUT_DIR/$FILE_NAME.zip"
 signapk -w \
-    "$SRC_DIR/unica/security/$CERT_NAME.x509.pem" "$SRC_DIR/unica/security/$CERT_NAME.pk8" \
-    "$OUT_DIR/rom.zip" "$OUT_DIR/$FILE_NAME-sign.zip" \
+    "$SRC_DIR/nerv/security/$CERT_NAME.x509.pem" "$SRC_DIR/nerv/security/$CERT_NAME.pk8" \
+    "$OUT_DIR/rom.zip" "$OUT_DIR/$FILE_NAME.zip" \
     && rm -f "$OUT_DIR/rom.zip"
 
 echo "Deleting tmp dir"

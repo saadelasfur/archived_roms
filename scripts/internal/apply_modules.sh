@@ -49,9 +49,6 @@ SET_PROP()
             done
         else
             echo "Adding \"$PROP\" prop with \"$VALUE\" in $FILE" | sed "s.$WORK_DIR..g"
-            if ! grep -q "Added by scripts" "$FILE"; then
-                echo "# Added by scripts/internal/apply_modules.sh" >> "$FILE"
-            fi
             echo "$PROP=$VALUE" >> "$FILE"
         fi
     fi
@@ -122,14 +119,6 @@ APPLY_SMALI_PATCHES()
         local OUT
         local COMMIT_NAME
         COMMIT_NAME="$(grep "^Subject:" "$patch" | sed 's/.*PATCH] //')"
-
-        if [[ "$patch" == *"0000-"* ]]; then
-            if $ROM_IS_OFFICIAL; then
-                [[ "$patch" == *"AOSP"* ]] && continue
-            else
-                [[ "$patch" == *"UNICA"* ]] && continue
-            fi
-        fi
 
         echo "Applying \"$COMMIT_NAME\" to $TARGET"
         OUT="$(patch -p1 -s -t -N --dry-run < "$patch")" \

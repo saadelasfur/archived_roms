@@ -149,11 +149,6 @@ system/priv-app/Ts43AuthService
 system/priv-app/VisionModel-Stub
 system/priv-app/CIDManager
 system/priv-app/HdmApk
-system/priv-app/KnoxERAgent
-system/priv-app/KnoxFrameBufferProvider
-system/priv-app/KnoxNeuralNetworkRuntime
-system/priv-app/KnoxSandbox
-system/priv-app/KnoxZtFramework
 system/priv-app/SOAgent75
 system/priv-app/YourPhone_P1_5
 system/priv-app/QMDService

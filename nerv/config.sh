@@ -16,7 +16,7 @@
 #
 
 # NERV configuration file
-ROM_VERSION="1.0.0"
+ROM_VERSION="1.1.0"
 ROM_VERSION+="-$(git rev-parse --short HEAD)"
 
 # Source ROM firmware

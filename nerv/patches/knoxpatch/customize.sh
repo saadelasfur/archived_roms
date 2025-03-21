@@ -34,3 +34,5 @@ REMOVE_FROM_WORK_DIR "$WORK_DIR/vendor/etc/init/vendor.samsung.hardware.tlc.iccc
 REMOVE_FROM_WORK_DIR "$WORK_DIR/vendor/etc/vintf/manifest/vendor.samsung.hardware.tlc.iccc@1.0-manifest.xml"
 REMOVE_FROM_WORK_DIR "$WORK_DIR/vendor/lib/vendor.samsung.hardware.tlc.iccc@1.0-impl.so"
 REMOVE_FROM_WORK_DIR "$WORK_DIR/vendor/lib/vendor.samsung.hardware.tlc.iccc@1.0.so"
+REMOVE_FROM_WORK_DIR "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml"
+REMOVE_FROM_WORK_DIR "$WORK_DIR/system/system/priv-app/KnoxGuard"

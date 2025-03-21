@@ -55,11 +55,13 @@ etc/selinux/vendor_sepolicy_version
 
 # Prism debloat
 PRISM_DEBLOAT+="
+HWRDB
 app
+etc/omc_apks_list.txt
 media
 preload
 priv-app
-sipdb/SwiftKey
+sipdb
 "
 
 # .odex files

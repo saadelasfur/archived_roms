@@ -543,12 +543,8 @@ system/priv-app/SamsungMagnifier3
 system/priv-app/SamsungPass
 system/priv-app/Ts43AuthService
 system/priv-app/VisionModel-Stub
-system/priv-app/CIDManager
-system/priv-app/HdmApk
 system/priv-app/SOAgent75
 system/priv-app/YourPhone_P1_5
-system/priv-app/QMDService
-system/priv-app/NrsaEntitlement
 "
 
 # eSIM

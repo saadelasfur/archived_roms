@@ -118,6 +118,9 @@ CscFeature_VoiceCall_ConfigRecording=RecordingAllowed
 
 REMOVE_FROM_WORK_DIR "$WORK_DIR/optics/configs/carriers/single/ILO"
 REMOVE_FROM_WORK_DIR "$WORK_DIR/optics/configs/carriers/single/ILP"
+REMOVE_FROM_WORK_DIR "$WORK_DIR/prism/etc/carriers/single/ILO"
+REMOVE_FROM_WORK_DIR "$WORK_DIR/prism/etc/carriers/single/ILP"
+
 GET_DECODER_JAR
 DECODE_XMLS
 MODIFY_XMLS

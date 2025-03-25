@@ -1,0 +1,25 @@
+From 499ff2ff48ae31999f2cd7fa047f6c039ab79aa7 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Date: Tue, 25 Mar 2025 22:11:43 +0300
+Subject: [PATCH] Better model detection in FreecessController
+
+---
+ smali/com/android/server/am/FreecessController.smali | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali/com/android/server/am/FreecessController.smali b/smali/com/android/server/am/FreecessController.smali
+index 84b8f2c..6f25537 100644
+--- a/smali/com/android/server/am/FreecessController.smali
++++ b/smali/com/android/server/am/FreecessController.smali
+@@ -193,7 +193,7 @@
+ 
+     sput-object v2, Lcom/android/server/am/FreecessController;->productModel:Ljava/lang/String;
+ 
+-    const-string/jumbo v2, "ro.product.model"
++    const-string/jumbo v2, "ro.product.vendor.model"
+ 
+     invoke-static {v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+-- 
+2.49.0
+

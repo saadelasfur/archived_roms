@@ -48,6 +48,9 @@ DECODE_XMLS()
 MODIFY_XMLS()
 {
     while read xml; do
+        COUNTRY_ISO="$(sed -n "/<\/FeatureSet>/,\$p" "$xml" | sed "1d;\$d")"
+        [[ -n "$COUNTRY_ISO" ]] && sed -i "/<\/FeatureSet>/,\$d" "$xml"
+
         sed -i "/<\/FeatureSet>/d" "$xml" \
             && sed -i "/<\/SamsungMobileFeature>/d" "$xml"
 
@@ -78,11 +81,15 @@ MODIFY_XMLS()
 
         sed -n "/<FeatureSet>/,/<\/FeatureSet>/p" "$xml" | sed "1d;\$d" | sort > "$xml.sorted"
         sed -i "/<FeatureSet>/,/<\/FeatureSet>/d" "$xml"
-        echo "  <FeatureSet>" >> "$xml"
-        cat "$xml.sorted" >> "$xml"
+        {
+            echo "  <FeatureSet>"
+            cat "$xml.sorted"
+            echo "  </FeatureSet>"
+        } >> "$xml"
         rm -f "$xml.sorted"
 
-        echo "  </FeatureSet>" >> "$xml"
+        [[ -n "$COUNTRY_ISO" ]] && echo "$COUNTRY_ISO" >> "$xml"
+
         echo "</SamsungMobileFeature>" >> "$xml"
     done <<< "$(find "$WORK_DIR/optics" -type f -name "cscfeature.xml")"
 }

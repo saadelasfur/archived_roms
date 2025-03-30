@@ -20,7 +20,6 @@
 # ROM-specific prebuilt blobs
 nerv/flashable-zip/updater binary
 nerv/mods/resetprop/system/bin/rezetprop binary
-nerv/mods/wallpaper/** binary
 nerv/patches/desixtification/** binary
 nerv/patches/vndk/30/** binary
 

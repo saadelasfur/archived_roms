@@ -55,13 +55,15 @@ etc/selinux/vendor_sepolicy_version
 
 # Prism debloat
 PRISM_DEBLOAT+="
-HWRDB
+HWRDB/data/hwr_zh_CN.dat
+HWRDB/data/hwr_zh_HK.dat
+HWRDB/data/hwr_zh_TW.dat
 app
-etc/omc_apks_list.txt
 media
 preload
 priv-app
-sipdb
+sipdb/SOGOUDB
+sipdb/Xt9
 "
 
 # .odex files

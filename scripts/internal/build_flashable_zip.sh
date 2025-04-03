@@ -255,8 +255,6 @@ GENERATE_UPDATER_SCRIPT()
     local HAS_DTBO=false
     local HAS_INIT_BOOT=false
     local HAS_VENDOR_BOOT=false
-    local HAS_OPTICS=false
-    local HAS_PRISM=false
     local HAS_SUPER_EMPTY=false
     local HAS_SYSTEM=false
     local HAS_VENDOR=false
@@ -266,14 +264,14 @@ GENERATE_UPDATER_SCRIPT()
     local HAS_VENDOR_DLKM=false
     local HAS_ODM_DLKM=false
     local HAS_SYSTEM_DLKM=false
+    local HAS_OPTICS=false
+    local HAS_PRISM=false
     local HAS_POST_INSTALL=false
 
     [ -f "$TMP_DIR/boot.img" ] && HAS_BOOT=true
     [ -f "$TMP_DIR/dtbo.img" ] && HAS_DTBO=true
     [ -f "$TMP_DIR/init_boot.img" ] && HAS_INIT_BOOT=true
     [ -f "$TMP_DIR/vendor_boot.img" ] && HAS_VENDOR_BOOT=true
-    [ -f "$TMP_DIR/optics.img" ] && HAS_OPTICS=true
-    [ -f "$TMP_DIR/prism.img" ] && HAS_PRISM=true
     [ -f "$TMP_DIR/super_empty.img" ] && HAS_SUPER_EMPTY=true
     [ -f "$TMP_DIR/system.new.dat.br" ] && HAS_SYSTEM=true
     [ -f "$TMP_DIR/vendor.new.dat.br" ] && HAS_VENDOR=true && PARTITION_COUNT=$((PARTITION_COUNT + 1))
@@ -283,6 +281,8 @@ GENERATE_UPDATER_SCRIPT()
     [ -f "$TMP_DIR/vendor_dlkm.new.dat.br" ] && HAS_VENDOR_DLKM=true && PARTITION_COUNT=$((PARTITION_COUNT + 1))
     [ -f "$TMP_DIR/odm_dlkm.new.dat.br" ] && HAS_ODM_DLKM=true && PARTITION_COUNT=$((PARTITION_COUNT + 1))
     [ -f "$TMP_DIR/system_dlkm.new.dat.br" ] && HAS_SYSTEM_DLKM=true && PARTITION_COUNT=$((PARTITION_COUNT + 1))
+    [ -f "$TMP_DIR/optics.new.dat.br" ] && HAS_OPTICS=true
+    [ -f "$TMP_DIR/prism.new.dat.br" ] && HAS_PRISM=true
     [ -f "$SRC_DIR/target/$TARGET_CODENAME/postinstall.edify" ] && HAS_POST_INSTALL=true
 
     [ -f "$SCRIPT_FILE" ] && rm -f "$SCRIPT_FILE"
@@ -376,6 +376,30 @@ GENERATE_UPDATER_SCRIPT()
             echo    '  abort("E2001: Failed to update system_dlkm image.");'
         fi
         echo -e "\n# --- End patching dynamic partitions ---\n"
+        echo -e "\n# --- Start patching csc partitions ---"
+        if $HAS_OPTICS; then
+            echo -e "\n# Patch partition optics\n"
+            echo    'ui_print("Patching optics image unconditionally...");'
+            echo    'show_progress(0.100000, 0);'
+            echo -n    'block_image_update('
+            echo -n    '"'
+            echo -n    "$TARGET_BOOT_DEVICE_PATH"
+            echo -n    '/optics", '
+            echo -n    'package_extract_file("optics.transfer.list"), "optics.new.dat.br", "optics.patch.dat") ||'
+            echo    '  abort("E2001: Failed to update optics image.");'
+        fi
+        if $HAS_PRISM; then
+            echo -e "\n# Patch partition prism\n"
+            echo    'ui_print("Patching prism image unconditionally...");'
+            echo    'show_progress(0.100000, 0);'
+            echo -n    'block_image_update('
+            echo -n    '"'
+            echo -n    "$TARGET_BOOT_DEVICE_PATH"
+            echo -n    '/prism", '
+            echo -n    'package_extract_file("prism.transfer.list"), "prism.new.dat.br", "prism.patch.dat") ||'
+            echo    '  abort("E2001: Failed to update prism image.");'
+        fi
+        echo -e "\n# --- End patching csc partitions ---\n"
         if $HAS_DTBO; then
             echo    'ui_print("Full Patching dtbo.img img...");'
             echo -n 'package_extract_file("dtbo.img", "'
@@ -399,18 +423,6 @@ GENERATE_UPDATER_SCRIPT()
             echo -n 'package_extract_file("boot.img", "'
             echo -n "$TARGET_BOOT_DEVICE_PATH"
             echo    '/boot");'
-        fi
-        if $HAS_OPTICS; then
-            echo    'ui_print("Installing optics image...");'
-            echo -n 'package_extract_file("optics.img", "'
-            echo -n "$TARGET_BOOT_DEVICE_PATH"
-            echo    '/optics");'
-        fi
-        if $HAS_PRISM; then
-            echo    'ui_print("Installing prism image...");'
-            echo -n 'package_extract_file("prism.img", "'
-            echo -n "$TARGET_BOOT_DEVICE_PATH"
-            echo    '/prism");'
         fi
 
         if $HAS_POST_INSTALL; then
@@ -454,7 +466,7 @@ while read -r i; do
     [ -f "$WORK_DIR/$PARTITION.img" ] && rm -f "$WORK_DIR/$PARTITION.img"
 
     echo "Building $PARTITION.img"
-    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4" "$WORK_DIR/$PARTITION" \
+    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4+sparse" "$WORK_DIR/$PARTITION" \
         "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
     mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
 done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d \( -name "optics" -o -name "prism" \))"
@@ -471,8 +483,6 @@ while read -r i; do
     PARTITION="$(basename "$i" | sed "s/.img//g")"
 
     [[ "$PARTITION" == "super_empty" ]] && continue
-    [[ "$PARTITION" == "optics" ]] && continue
-    [[ "$PARTITION" == "prism" ]] && continue
 
     if [ -f "$TMP_DIR/$PARTITION.new.dat" ] || [ -f "$TMP_DIR/$PARTITION.new.dat.br" ]; then
         rm -f "$TMP_DIR/$PARTITION.new.dat" \

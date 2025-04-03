@@ -125,7 +125,7 @@ while read -r i; do
     [ -f "$WORK_DIR/$PARTITION.img" ] && rm -f "$WORK_DIR/$PARTITION.img"
 
     echo "Building $PARTITION.img"
-    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4" "$WORK_DIR/$PARTITION" \
+    bash "$SRC_DIR/scripts/build_fs_image.sh" "ext4+sparse" "$WORK_DIR/$PARTITION" \
         "$WORK_DIR/configs/file_context-$PARTITION" "$WORK_DIR/configs/fs_config-$PARTITION" > /dev/null 2>&1
     mv "$WORK_DIR/$PARTITION.img" "$TMP_DIR/$PARTITION.img"
 done <<< "$(find "$WORK_DIR" -mindepth 1 -maxdepth 1 -type d \( -name "optics" -o -name "prism" \))"
@@ -136,6 +136,8 @@ CMD="lpmake $(GENERATE_LPMAKE_OPT)"
 $CMD &> /dev/null
 for i in "$TMP_DIR"/*; do
     [[ "$i" == *"super.img" ]] && continue
+    [[ "$i" == *"optics.img" ]] && continue
+    [[ "$i" == *"prism.img" ]] && continue
     rm -f "$i"
 done
 

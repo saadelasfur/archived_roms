@@ -1,27 +1,6 @@
 SKIPUNZIP=1
 
 # [
-REMOVE_FROM_WORK_DIR()
-{
-    local FILE_PATH="$1"
-
-    if [ -e "$FILE_PATH" ]; then
-        local FILE
-        local PARTITION
-        FILE="$(echo -n "$FILE_PATH" | sed "s.$WORK_DIR/..")"
-        PARTITION="$(echo -n "$FILE" | cut -d "/" -f 1)"
-
-        echo "Debloating /$FILE"
-        rm -rf "$FILE_PATH"
-
-        FILE="$(echo -n "$FILE" | sed 's/\//\\\//g')"
-        sed -i "/$FILE/d" "$WORK_DIR/configs/fs_config-$PARTITION"
-
-        FILE="$(echo -n "$FILE" | sed 's/\./\\\\\./g')"
-        sed -i "/$FILE/d" "$WORK_DIR/configs/file_context-$PARTITION"
-    fi
-}
-
 GET_DECODER_JAR()
 {
     local JAR_FILE="$TOOLS_DIR/decoder.jar"
@@ -141,11 +120,6 @@ CscFeature_VoiceCall_ConfigOpStyleForVolte=KOR_OPEN_VOLTE,KOR_VOLTE
 CscFeature_VoiceCall_ConfigRecording=RecordingAllowed
 CscFeature_Wifi_SupportAdvancedMenu=TRUE
 "
-
-REMOVE_FROM_WORK_DIR "$WORK_DIR/optics/configs/carriers/single/ILO"
-REMOVE_FROM_WORK_DIR "$WORK_DIR/optics/configs/carriers/single/ILP"
-REMOVE_FROM_WORK_DIR "$WORK_DIR/prism/etc/carriers/single/ILO"
-REMOVE_FROM_WORK_DIR "$WORK_DIR/prism/etc/carriers/single/ILP"
 
 GET_DECODER_JAR
 DECODE_XMLS

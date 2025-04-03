@@ -13,8 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - module: "Samsung Applock"
-            path: "nerv/mods/applock"
           - module: "Low-end Samsung Camera app"
             path: "nerv/patches/mass_cam"
           - module: "VNDK 30 apex"

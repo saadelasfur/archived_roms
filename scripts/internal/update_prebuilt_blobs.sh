@@ -34,11 +34,6 @@ if [ "$#" != 1 ]; then
 fi
 
 case "$1" in
-    "nerv/mods/applock")
-        MODULE="$1"
-        FW="SM-S9310/CHC/350008610416934"
-        BLOBS="$(find "$SRC_DIR/nerv/mods/applock/system" -type f | sed "s.$SRC_DIR/nerv/mods/applock.system.")"
-        ;;
     "nerv/patches/mass_cam")
         MODULE="$1"
         FW="SM-A566E/INS/356300330313812"

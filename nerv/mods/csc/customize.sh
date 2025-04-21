@@ -17,45 +17,50 @@ DECODE_XMLS()
     local XMLS="$(find "$WORK_DIR/optics" -type f -name "cscfeature.xml")"
 
     for xml in $XMLS; do
-        decoded="$(dirname "$xml")/out_cscfeature.xml"
+        xml_out="$(dirname "$xml")/out_cscfeature.xml"
         java -jar "$DECODER_JAR" -d -i "$xml" &> /dev/null
         rm -f "$xml"
-        mv "$decoded" "$xml"
+        mv "$xml_out" "$xml"
     done
 }
 
 MODIFY_XMLS()
 {
-    while read xml; do
+    while read xml
+    do
+        # Keep the country ISO blocks unchanged as they are required for the EUX and EUY CSCs
         COUNTRY_ISO="$(sed -n "/<\/FeatureSet>/,\$p" "$xml" | sed "1d;\$d")"
         [[ -n "$COUNTRY_ISO" ]] && sed -i "/<\/FeatureSet>/,\$d" "$xml"
 
         sed -i "/<\/FeatureSet>/d" "$xml" \
             && sed -i "/<\/SamsungMobileFeature>/d" "$xml"
 
+        # Delete unnecessary features in TUR CSC
         if grep -q "TURKEY" "$xml"; then
-            TO_DELETE="
+            FTD="
             CscFeature_GMS_SetClientIDBaseCr
             CscFeature_GMS_SetClientIDBaseMs
             CscFeature_GMS_SetClientIDBaseVs
             CscFeature_SystemUI_ConfigOpBrandingForIndicatorIcon
             "
 
-            for line in $TO_DELETE; do
-                sed -i "/$line/d" "$xml"
+            for f in $FTD; do
+                sed -i "/${f}/d" "$xml"
             done
         fi
 
-        for line in $VALUES_TO_DELETE; do
-            sed -i "/$line/d" "$xml"
+        # Delete unnecessary features
+        for f in $FEATURES_TO_DELETE; do
+            sed -i "/${f}/d" "$xml"
         done
 
-        for line in $VALUES_TO_ADD; do
-            FEATURE="$(echo -n "$line" | cut -d '=' -f1)"
-            VALUE="$(echo -n "$line" | cut -d '=' -f2)"
+        # Add extra features
+        for f in $FEATURES_TO_ADD; do
+            FEATURE="$(echo -n "${f}" | cut -d "=" -f1)"
+            VALUE="$(echo -n "${f}" | cut -d "=" -f2)"
 
-            sed -i "/$FEATURE/d" "$xml"
-            echo "    <$FEATURE>$VALUE</$FEATURE>" >> "$xml"
+            sed -i "/${FEATURE}/d" "$xml"
+            echo "    <${FEATURE}>${VALUE}</${FEATURE}>" >> "$xml"
         done
 
         sed -n "/<FeatureSet>/,/<\/FeatureSet>/p" "$xml" | sed "1d;\$d" | sort > "$xml.sorted"
@@ -67,6 +72,7 @@ MODIFY_XMLS()
         } >> "$xml"
         rm -f "$xml.sorted"
 
+        # Add country ISO back if it exists
         [[ -n "$COUNTRY_ISO" ]] && echo "$COUNTRY_ISO" >> "$xml"
 
         echo "</SamsungMobileFeature>" >> "$xml"
@@ -79,19 +85,19 @@ ENCODE_XMLS()
     local XMLS="$(find "$WORK_DIR/optics" -type f -name "cscfeature.xml")"
 
     for xml in $XMLS; do
-        encoded="$(dirname "$xml")/out_cscfeature.xml"
+        xml_out="$(dirname "$xml")/out_cscfeature.xml"
         java -jar "$DECODER_JAR" -e -i "$xml" &> /dev/null
         rm -f "$xml"
-        mv "$encoded" "$xml"
+        mv "$xml_out" "$xml"
     done
 }
 # ]
 
-VALUES_TO_DELETE="
+FEATURES_TO_DELETE="
 CscFeature_SetupWizard_SupportEsimAsPrimary
 "
 
-VALUES_TO_ADD="
+FEATURES_TO_ADD="
 CscFeature_Audio_SupportSafeMediaVolumeDialog=TRUE
 CscFeature_Calendar_SetColorOfDays=XXXXXBR
 CscFeature_Camera_CameraFlicker=50hz

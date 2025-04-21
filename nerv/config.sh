@@ -31,8 +31,15 @@ case "$TARGET_SINGLE_SYSTEM_IMAGE" in
         SOURCE_VNDK_VERSION=35
         SOURCE_HAS_SYSTEM_EXT=true
         # SEC Product Feature
+        SOURCE_AUTO_BRIGHTNESS_TYPE="5"
+        SOURCE_DVFS_CONFIG_NAME="dvfs_policy_default"
+        SOURCE_FP_SENSOR_CONFIG="google_touch_display_ultrasonic"
         SOURCE_HAS_MASS_CAMERA_APP=false
         SOURCE_IS_ESIM_SUPPORTED=true
+        SOURCE_MDNIE_SUPPORTED_MODES="65303"
+        SOURCE_MDNIE_WEAKNESS_SOLUTION_FUNCTION="3"
+        SOURCE_MULTI_MIC_MANAGER_VERSION="08020"
+        SOURCE_SSRM_CONFIG_NAME="siop_pa1q_sm8750"
         ;;
     *)
         echo "\"$TARGET_SINGLE_SYSTEM_IMAGE\" is not a valid system image."

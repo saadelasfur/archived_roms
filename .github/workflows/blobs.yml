@@ -15,6 +15,10 @@ jobs:
         include:
           - module: "Low-end Samsung Camera app"
             path: "nerv/patches/mass_cam"
+          - module: "Optical FOD blobs"
+            path: "nerv/patches/product_feature/fingerprint/optical_fod"
+          - module: "Side fingerprint sensor blobs"
+            path: "nerv/patches/product_feature/fingerprint/side_fp"
           - module: "VNDK 30 apex"
             path: "nerv/patches/vndk/30"
 

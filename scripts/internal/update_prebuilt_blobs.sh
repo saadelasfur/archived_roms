@@ -39,6 +39,18 @@ case "$1" in
         FW="SM-A566E/INS/356300330313812"
         BLOBS="$(find "$SRC_DIR/nerv/patches/mass_cam/system" -type f | sed "s.$SRC_DIR/nerv/patches/mass_cam.system.")"
         ;;
+    "nerv/patches/product_feature/fingerprint/optical_fod")
+        MODULE="$1"
+        FW="SM-X716B/EUX/353439961234567"
+        BLOBS="$(find "$SRC_DIR/nerv/patches/product_feature/fingerprint/optical_fod/system" -type f \
+            -not -path "*/priv-app/*" | sed "s.$SRC_DIR/nerv/patches/product_feature/fingerprint/optical_fod.system.")"
+        ;;
+    "nerv/patches/product_feature/fingerprint/side_fp")
+        MODULE="$1"
+        FW="SM-F741B/EUX/358899541234566"
+        BLOBS="$(find "$SRC_DIR/nerv/patches/product_feature/fingerprint/side_fp/system" -type f \
+            | sed "s.$SRC_DIR/nerv/patches/product_feature/fingerprint/side_fp.system.")"
+        ;;
     "nerv/patches/vndk/30")
         MODULE="$1"
         FW="SM-A736B/XME/352828291234563"

@@ -1,6 +1,6 @@
 # [
-KERNELSU_ZIP="https://github.com/saadelasfur/android_kernel_samsung_sm7325/releases/download/v1.0.5/KSU-Next_v1.0.5-20250226_m52xq_OneUI.zip"
-KERNELSU_MANAGER_APK="https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v1.0.5/KernelSU_Next_v1.0.5_12430-release.apk"
+KERNELSU_ZIP="https://github.com/saadelasfur/android_kernel_samsung_sm7325/releases/download/v1.0.6/KSU-Next_v1.0.6-20250405_m52xq_OneUI.zip"
+KERNELSU_MANAGER_APK="https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v1.0.6/KernelSU_Next_v1.0.6_12490-release.apk"
 
 REPLACE_KERNEL_BINARIES()
 {
@@ -13,7 +13,7 @@ REPLACE_KERNEL_BINARIES()
     echo "Extracting kernel binaries"
     rm -f "$WORK_DIR/kernel/"*.img
     unzip -q -j "$TMP_DIR/ksu.zip" \
-        "mesa/eur/boot.img" "mesa/eur/dtbo.img" "mesa/eur/vendor_boot.img" \
+        "mesa/boot.img" "mesa/dtbo.img" "mesa/vendor_boot.img" \
         -d "$WORK_DIR/kernel"
 
     rm -rf "$TMP_DIR"

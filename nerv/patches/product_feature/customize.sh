@@ -73,6 +73,11 @@ fi
 if [[ "$SOURCE_AUTO_BRIGHTNESS_TYPE" != "$TARGET_AUTO_BRIGHTNESS_TYPE" ]]; then
     echo "Applying auto brightness type patches"
 
+    if [[ "$TARGET_AUTO_BRIGHTNESS_TYPE" == "3" ]]; then
+        echo "Adding type 3 brightness HALs"
+        cp -a --preserve=all "$SRC_DIR/nerv/patches/product_feature/brightness/type_3/vendor/"* "$WORK_DIR/vendor"
+    fi
+
     DECOMPILE "system/framework/services.jar"
     DECOMPILE "system/framework/ssrm.jar"
     DECOMPILE "system/priv-app/SecSettings/SecSettings.apk"

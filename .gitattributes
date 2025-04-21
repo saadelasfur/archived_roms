@@ -21,6 +21,7 @@
 nerv/flashable-zip/updater binary
 nerv/mods/resetprop/system/bin/rezetprop binary
 nerv/patches/desixtification/** binary
+nerv/patches/product_feature/brightness/*/vendor/** binary
 nerv/patches/product_feature/fingerprint/optical_fod/system/** binary
 nerv/patches/vndk/30/** binary
 

@@ -56,11 +56,12 @@ if [[ "$SOURCE_PRODUCT_FIRST_API_LEVEL" != "$TARGET_PRODUCT_FIRST_API_LEVEL" ]];
     DECOMPILE "system/framework/services.jar"
 
     FTP="
-    system/framework/esecomm.jar/smali/com/sec/esecomm/EsecommAdapter.smali
     system/framework/services.jar/smali/com/android/server/SystemServer.smali
-    system/framework/services.jar/smali_classes2/com/android/server/enterprise/hdm/HdmVendorController.smali
-    system/framework/services.jar/smali_classes2/com/android/server/knox/dar/ddar/ta/TAProxy.smali
-    system/framework/services.jar/smali_classes3/com/android/server/power/PowerManagerUtil.smali
+    system/framework/services.jar/smali/com/android/server/enterprise/hdm/HdmVendorController.smali
+    system/framework/services.jar/smali/com/android/server/enterprise/hdm/HdmSakManager.smali
+    system/framework/services.jar/smali/com/android/server/knox/dar/ddar/ta/TAProxy.smali
+    system/framework/services.jar/smali_classes2/com/android/server/power/PowerManagerUtil.smali
+    system/framework/services.jar/smali_classes2/com/android/server/sepunion/EngmodeService\$EngmodeTimeThread.smali
     "
     for f in $FTP; do
         sed -i \
@@ -83,7 +84,7 @@ if [[ "$SOURCE_AUTO_BRIGHTNESS_TYPE" != "$TARGET_AUTO_BRIGHTNESS_TYPE" ]]; then
     DECOMPILE "system/priv-app/SecSettings/SecSettings.apk"
 
     FTP="
-    system/framework/services.jar/smali_classes3/com/android/server/power/PowerManagerUtil.smali
+    system/framework/services.jar/smali_classes2/com/android/server/power/PowerManagerUtil.smali
     system/framework/ssrm.jar/smali/com/android/server/ssrm/PreMonitor.smali
     system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/Rune.smali
     "

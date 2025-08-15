@@ -1,3 +1,7 @@
+LOG_STEP_IN " - Replace BTServices APEX"
+ADD_TO_WORK_DIR "a73xqxx" "system" "system/apex/com.android.btservices.apex"
+LOG_STEP_OUT
+
 if [ ! -f "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" ]; then
     LOG_STEP_IN "- Extracting libbluetooth_jni.so from com.android.btservices.apex"
 

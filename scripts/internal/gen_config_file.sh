@@ -94,7 +94,7 @@ fi
 #     Example:
 #       `TARGET_NAME="Galaxy S24 (Exynos)"`
 #
-#   TARGET_CODENAME
+#   [SOURCE/TARGET]_CODENAME
 #     String containing the target device codename, it must match the `ro.product.vendor.device` prop.
 #
 #   [SOURCE/TARGET]_API_LEVEL
@@ -198,21 +198,6 @@ fi
 #     It can be checked in the following ways:
 #       - `DVFS_FILENAME` value in the `com.android.server.ssrm.Feature` class inside `ssrm.jar`
 #
-#   [SOURCE/TARGET]_ESE_CHIP_VENDOR
-#     String containing the device eSE chip vendor.
-#     Defaults to "none".
-#     It can be checked in the following ways:
-#       - `chipVendor` value in the `com.android.server.SemService` class inside `framework.jar`
-#       - `chipVendor` value in the `com.android.se.internal.UtilExtension` class inside `SecureElement.apk`
-#
-#   [SOURCE/TARGET]_ESE_COS_NAME
-#     String containing the device eSE COS name.
-#     Defaults to "none".
-#     It can be checked in the following ways:
-#       - `cosName` value in the `com.android.server.SemService` class inside `framework.jar`
-#       - `cosName` value in the `com.samsung.android.service.SemService` class inside `framework.jar`
-#       - `mEseCosName` value in the `com.android.se.internal.UtilExtension` class inside `SecureElement.apk`
-#
 #   [SOURCE/TARGET]_FP_SENSOR_CONFIG
 #     String containing the fingerprint sensor feature string.
 #     It can be checked in the following ways:
@@ -251,18 +236,6 @@ fi
 #     Defaults to "none".
 #     It can be checked in the following ways:
 #       - "SEC_FLOATING_FEATURE_LCD_CONFIG_HFR_DEFAULT_REFRESH_RATE" value in floating_feature.xml
-#
-#   [SOURCE/TARGET]_HFR_SEAMLESS_BRT
-#     String containing the device low/high brightness thresholds for VRR.
-#     Defaults to "none".
-#     It can be checked in the following ways:
-#       - `configBrt` value in the `com.samsung.android.hardware.display.RefreshRateConfig` class inside `framework.jar`
-#
-#   [SOURCE/TARGET]_HFR_SEAMLESS_LUX
-#     String containing the device low/high ambient lux thresholds for VRR.
-#     Defaults to "none".
-#     It can be checked in the following ways:
-#       - `configLux` value in the `com.samsung.android.hardware.display.RefreshRateConfig` class inside `framework.jar`
 #
 #   [SOURCE/TARGET]_IS_ESIM_SUPPORTED
 #     Boolean which describes whether the device has eSIM support.
@@ -308,6 +281,7 @@ fi
     GET_BUILD_VAR "ROM_VERSION"
     GET_BUILD_VAR "ROM_CODENAME"
     GET_BUILD_VAR "ROM_BUILD_TIMESTAMP" "$(date +%s)"
+    GET_BUILD_VAR "SOURCE_CODENAME"
     GET_BUILD_VAR "SOURCE_FIRMWARE"
     if [ "${#SOURCE_EXTRA_FIRMWARES[@]}" -ge 1 ]; then
         echo "SOURCE_EXTRA_FIRMWARES=\"$(IFS=":"; printf '%s' "${SOURCE_EXTRA_FIRMWARES[*]}")\""
@@ -359,10 +333,6 @@ fi
     GET_BUILD_VAR "TARGET_AUTO_BRIGHTNESS_TYPE"
     GET_BUILD_VAR "SOURCE_DVFS_CONFIG_NAME"
     GET_BUILD_VAR "TARGET_DVFS_CONFIG_NAME"
-    GET_BUILD_VAR "SOURCE_ESE_CHIP_VENDOR" "none"
-    GET_BUILD_VAR "TARGET_ESE_CHIP_VENDOR" "none"
-    GET_BUILD_VAR "SOURCE_ESE_COS_NAME" "none"
-    GET_BUILD_VAR "TARGET_ESE_COS_NAME" "none"
     GET_BUILD_VAR "SOURCE_FP_SENSOR_CONFIG"
     GET_BUILD_VAR "TARGET_FP_SENSOR_CONFIG"
     GET_BUILD_VAR "SOURCE_HAS_HW_MDNIE"
@@ -377,10 +347,6 @@ fi
     GET_BUILD_VAR "TARGET_HFR_SUPPORTED_REFRESH_RATE" "none"
     GET_BUILD_VAR "SOURCE_HFR_DEFAULT_REFRESH_RATE" "none"
     GET_BUILD_VAR "TARGET_HFR_DEFAULT_REFRESH_RATE" "none"
-    GET_BUILD_VAR "SOURCE_HFR_SEAMLESS_BRT" "none"
-    GET_BUILD_VAR "TARGET_HFR_SEAMLESS_BRT" "none"
-    GET_BUILD_VAR "SOURCE_HFR_SEAMLESS_LUX" "none"
-    GET_BUILD_VAR "TARGET_HFR_SEAMLESS_LUX" "none"
     GET_BUILD_VAR "SOURCE_IS_ESIM_SUPPORTED"
     GET_BUILD_VAR "TARGET_IS_ESIM_SUPPORTED"
     GET_BUILD_VAR "SOURCE_MDNIE_SUPPORTED_MODES"

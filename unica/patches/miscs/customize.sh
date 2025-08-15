@@ -1,5 +1,9 @@
 TARGET_FIRMWARE_PATH="$FW_DIR/$(echo -n "$TARGET_FIRMWARE" | sed 's./._.g' | rev | cut -d "_" -f2- | rev)"
 
+# Set ROM related props
+SET_PROP "system" "ro.unica.version" "$ROM_VERSION"
+SET_PROP "system" "ro.unica.codename" "$ROM_CODENAME"
+SET_PROP "system" "ro.unica.timestamp" "$ROM_BUILD_TIMESTAMP"
 
 # Fix portrait mode
 if [[ -f "$TARGET_FIRMWARE_PATH/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" ]]; then

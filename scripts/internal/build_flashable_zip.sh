@@ -29,8 +29,8 @@ TARGET_FINGERPRINT="${TARGET_FINGERPRINT//$(GET_PROP "$FW_DIR/$TARGET_FIRMWARE_P
 
 TMP_DIR="$OUT_DIR/zip"
 
-ZIP_FILE_SUFFIX="-sign.zip"
-$DEBUG && ! $ROM_IS_OFFICIAL && ZIP_FILE_SUFFIX=".zip"
+ZIP_FILE_SUFFIX=".zip"
+$DEBUG && ZIP_FILE_SUFFIX="-debug.zip"
 
 ZIP_FILE_NAME="UN1CA_${ROM_VERSION}_$(date +%Y%m%d)_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
 while [ -f "$OUT_DIR/$ZIP_FILE_NAME" ]; do
@@ -38,17 +38,8 @@ while [ -f "$OUT_DIR/$ZIP_FILE_NAME" ]; do
     ZIP_FILE_NAME="UN1CA_${ROM_VERSION}_$(date +%Y%m%d)-${INCREMENTAL}_${TARGET_CODENAME}${ZIP_FILE_SUFFIX}"
 done
 
-PRIVATE_KEY_PATH="$SRC_DIR/security/"
-PUBLIC_KEY_PATH="$SRC_DIR/security/"
-if $ROM_IS_OFFICIAL; then
-    PRIVATE_KEY_PATH+="unica_ota"
-    PUBLIC_KEY_PATH+="unica_ota"
-else
-    PRIVATE_KEY_PATH+="aosp_testkey"
-    PUBLIC_KEY_PATH+="aosp_testkey"
-fi
-PRIVATE_KEY_PATH+=".pk8"
-PUBLIC_KEY_PATH+=".x509.pem"
+PRIVATE_KEY_PATH="$SRC_DIR/security/aosp_testkey.pk8"
+PUBLIC_KEY_PATH="$SRC_DIR/security/aosp_testkey.x509.pem"
 
 trap 'rm -rf "$TMP_DIR"' EXIT INT
 
@@ -590,7 +581,7 @@ while IFS= read -r f; do
     fi
 done < <(find "$TMP_DIR" -type f ! -name "*.zip")
 
-if ! $DEBUG || $ROM_IS_OFFICIAL; then
+if ! $DEBUG; then
     LOG "- Signing zip"
     EVAL "signapk -w \"$PUBLIC_KEY_PATH\" \"$PRIVATE_KEY_PATH\" \"$TMP_DIR/rom.zip\" \"$OUT_DIR/$ZIP_FILE_NAME\"" || exit 1
     rm -f "$TMP_DIR/rom.zip"

@@ -1,6 +1,6 @@
-From 90fbec283bf996e02f6485b3516ea00f10d63090 Mon Sep 17 00:00:00 2001
+From 44161a23a10cee088f1191ab0aa3969fab2fa4a9 Mon Sep 17 00:00:00 2001
 From: BlackMesa123 <giangrecosalvo9@gmail.com>
-Date: Mon, 27 Nov 2023 22:03:36 +0100
+Date: Wed, 23 Apr 2025 15:22:02 +0300
 Subject: [PATCH] Bypass ICD verification
 
 ---
@@ -8,10 +8,10 @@ Subject: [PATCH] Bypass ICD verification
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/samsung/android/security/keystore/AttestParameterSpec.smali b/smali/com/samsung/android/security/keystore/AttestParameterSpec.smali
-index a55e31d..869d1a6 100644
+index 061edbb4d..f9867c429 100644
 --- a/smali/com/samsung/android/security/keystore/AttestParameterSpec.smali
 +++ b/smali/com/samsung/android/security/keystore/AttestParameterSpec.smali
-@@ -183,7 +183,7 @@
+@@ -211,7 +211,7 @@
  .method public isVerifiableIntegrity()Z
      .locals 1
  
@@ -21,5 +21,5 @@ index a55e31d..869d1a6 100644
      return v0
  .end method
 -- 
-2.46.0
+2.43.0
 

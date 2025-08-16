@@ -28,11 +28,9 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feat
 LOG_STEP_OUT
 
 LOG_STEP_IN " - Replacing PhotoRemasterService from A73XQ"
-DELETE_FROM_WORK_DIR "system" "system/priv-app/PhotoRemasterService/oat"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/priv-app/PhotoRemasterService/PhotoRemasterService.apk"
 LOG_STEP_OUT
 
-DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.vaultkeeper-V1-ndk.so"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libdk_native_keymint.so"
 LOG_STEP_IN " - Add keymaster libraries"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib/android.hardware.keymaster@3.0.so"

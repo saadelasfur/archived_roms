@@ -1,7 +1,17 @@
 # Samsung Messages
-# https://play.google.com/store/apps/details?id=com.samsung.android.messaging
+# https://galaxystore.samsung.com/detail/com.samsung.android.messaging
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.messaging")" \
-    "$WORK_DIR/system/system/preload/Messages/Messages.apk"
+    "$WORK_DIR/system/system/preload/SMessages/SMessages.apk"
+
+# Samsung Notes
+# https://galaxystore.samsung.com/detail/com.samsung.android.app.notes
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.notes")" \
+    "$WORK_DIR/system/system/preload/SNotes/SNotes.apk"
+
+# Samsung Calculator
+# https://galaxystore.samsung.com/detail/com.sec.android.app.popupcalculator
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.popupcalculator")" \
+    "$WORK_DIR/system/system/preload/SCalculator/SCalculator.apk"
 
 sed -i "/system\/preload/d" "$WORK_DIR/configs/fs_config-system" \
     && sed -i "/system\/preload/d" "$WORK_DIR/configs/file_context-system"

@@ -78,7 +78,7 @@ do
     DELETE_FROM_WORK_DIR "system" "$blob"
 done
 
-LOG " - Add stock camera libs"
+LOG "- Add stock camera libs"
 BLOBS_LIST="
 system/lib64/libFace_Landmark_Engine.camera.samsung.so
 system/lib64/libFacialStickerEngine.arcsoft.so
@@ -103,7 +103,7 @@ do
     LOG_STEP_OUT
 done
 
-LOG_STEP_IN " - Fixing HEIF"
+LOG_STEP_IN "- Fixing HEIF"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libhdrsolutionhelper.so"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libheif.so"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libheifcapture.so"

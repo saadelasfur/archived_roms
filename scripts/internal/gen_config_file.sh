@@ -180,6 +180,12 @@ fi
 #   TARGET_HAS_ROOTED_KERNEL
 #     Boolean which describes whether the device uses a rooted kernel.
 #
+#   TARGET_ROOTED_KERNEL
+#     Integer containing the type of rooted kernel.
+#
+#     Example:
+#       `TARGET_ROOTED_KERNEL="ksu-next"`
+#
 #   [SOURCE/TARGET]_AUDIO_SUPPORT_ACH_RINGTONE
 #     Boolean which describes whether the device supports the "Sync vibration with ringtone" feature.
 #     It can be checked in the following ways:
@@ -338,6 +344,7 @@ fi
     GET_BUILD_VAR "SOURCE_HAS_SYSTEM_EXT"
     GET_BUILD_VAR "TARGET_HAS_SYSTEM_EXT"
     GET_BUILD_VAR "TARGET_HAS_ROOTED_KERNEL" "false"
+    GET_BUILD_VAR "TARGET_ROOTED_KERNEL"
     GET_BUILD_VAR "SOURCE_AUDIO_SUPPORT_ACH_RINGTONE"
     GET_BUILD_VAR "TARGET_AUDIO_SUPPORT_ACH_RINGTONE"
     GET_BUILD_VAR "SOURCE_AUDIO_SUPPORT_DUAL_SPEAKER"

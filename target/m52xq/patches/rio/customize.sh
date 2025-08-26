@@ -3,8 +3,8 @@ SKIPUNZIP=1
 rm -f "$WORK_DIR/kernel/"*.img
 
 if $TARGET_HAS_ROOTED_KERNEL; then
-    LOG "- Replacing kernel binaries with Rio (KernelSU)"
-    cp -a "$SRC_DIR/prebuilts/kernels/rio/m52xq/ksu/"* "$WORK_DIR/kernel"
+    LOG "- Replacing kernel binaries with Rio (Rooted)"
+    cp -a "$SRC_DIR/prebuilts/kernels/rio/m52xq/$TARGET_ROOTED_KERNEL/"* "$WORK_DIR/kernel"
 else
     LOG "- Replacing kernel binaries with Rio (Vanilla)"
     cp -a "$SRC_DIR/prebuilts/kernels/rio/m52xq/vanilla/"* "$WORK_DIR/kernel"

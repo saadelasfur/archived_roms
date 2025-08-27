@@ -1,4 +1,4 @@
-LOG_STEP_IN "- Replace BTServices APEX"
+LOG_STEP_IN "- Replacing BTServices"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/apex/com.android.btservices.apex"
 LOG_STEP_OUT
 

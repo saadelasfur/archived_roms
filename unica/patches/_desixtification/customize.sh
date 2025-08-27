@@ -12,7 +12,7 @@ do
     ADD_TO_WORK_DIR "desixtification" "system" "$blob"
 done
 
-LOG "- Creating symlinks"
+LOG_STEP_IN "- Creating symlinks"
 
 # Linker
 ln -sf "/apex/com.android.runtime/bin/linker" "$WORK_DIR/system/system/bin/linker"
@@ -29,11 +29,13 @@ SET_METADATA "system" "system/lib/libc.so" 0 0 644 "u:object_r:system_lib_file:s
 SET_METADATA "system" "system/lib/libdl.so" 0 0 644 "u:object_r:system_lib_file:s0"
 SET_METADATA "system" "system/lib/libdl_android.so" 0 0 644 "u:object_r:system_lib_file:s0"
 SET_METADATA "system" "system/lib/libm.so" 0 0 644 "u:object_r:system_lib_file:s0"
+LOG_STEP_OUT
 
 # Set props
-LOG "- Setting props"
+LOG_STEP_IN "- Setting props"
 SET_PROP "vendor" "ro.vendor.product.cpu.abilist" "arm64-v8a"
 SET_PROP "vendor" "ro.vendor.product.cpu.abilist32" ""
 SET_PROP "vendor" "ro.vendor.product.cpu.abilist64" "arm64-v8a"
 SET_PROP "vendor" "ro.zygote" "zygote64"
 SET_PROP "vendor" "dalvik.vm.dex2oat64.enabled" "true"
+LOG_STEP_OUT

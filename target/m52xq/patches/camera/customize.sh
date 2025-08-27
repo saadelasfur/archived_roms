@@ -73,12 +73,13 @@ system/lib64/libsf_tetra_enhance.arcsoft.so
 system/lib64/libsnapshotdebanding.arcsoft.so
 system/lib64/libsuper_fusion.arcsoft.so
 "
+LOG_STEP_IN "- Deleting unsupported camera libs"
 for blob in $BLOBS_LIST
 do
     DELETE_FROM_WORK_DIR "system" "$blob"
 done
+LOG_STEP_OUT
 
-LOG "- Add stock camera libs"
 BLOBS_LIST="
 system/lib64/libFace_Landmark_Engine.camera.samsung.so
 system/lib64/libFacialStickerEngine.arcsoft.so
@@ -96,12 +97,12 @@ system/lib64/libsurfaceutil.camera.samsung.so
 system/lib64/libtensorflowLite.myfilter.camera.samsung.so
 system/lib64/libtensorflowlite_inference_api.myfilter.camera.samsung.so
 "
+LOG_STEP_IN "- Adding stock camera libs"
 for blob in $BLOBS_LIST
 do
-    LOG_STEP_IN
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "$blob" 0 0 644 "u:object_r:system_lib_file:s0"
-    LOG_STEP_OUT
 done
+LOG_STEP_OUT
 
 LOG_STEP_IN "- Fixing HEIF"
 ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libhdrsolutionhelper.so"

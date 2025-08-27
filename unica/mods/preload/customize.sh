@@ -13,6 +13,11 @@ DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.notes")"
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.popupcalculator")" \
     "$WORK_DIR/system/system/preload/SCalculator/SCalculator.apk"
 
+# Samsung Clock
+# https://galaxystore.samsung.com/detail/com.sec.android.app.clockpackage
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.clockpackage")" \
+    "$WORK_DIR/system/system/preload/SClock/SClock.apk"
+
 sed -i "/system\/preload/d" "$WORK_DIR/configs/fs_config-system" \
     && sed -i "/system\/preload/d" "$WORK_DIR/configs/file_context-system"
 while read -r i; do

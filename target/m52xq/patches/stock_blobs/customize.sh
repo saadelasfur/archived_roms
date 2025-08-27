@@ -75,6 +75,13 @@ for blob in $BLOBS_LIST; do
 done
 LOG_STEP_OUT
 
+LOG_STEP_IN "- Replacing saiv blobs with stock"
+DELETE_FROM_WORK_DIR "system" "system/saiv"
+ADD_TO_WORK_DIR "a73xqxx" "system" "system/saiv" 0 0 755 "u:object_r:system_file:s0"
+DELETE_FROM_WORK_DIR "system" "system/saiv/textrecognition"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/saiv/textrecognition" 0 0 755 "u:object_r:system_file:s0"
+LOG_STEP_OUT
+
 LOG_STEP_IN "- Fixing MIDAS"
 DELETE_FROM_WORK_DIR "vendor" "etc/midas"
 ADD_TO_WORK_DIR "a73xqxx" "vendor" "etc/midas"

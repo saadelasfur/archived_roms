@@ -18,6 +18,16 @@ DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.popupcalcula
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.clockpackage")" \
     "$WORK_DIR/system/system/preload/SClock/SClock.apk"
 
+# Samsung Calendar
+# https://galaxystore.samsung.com/detail/com.samsung.android.calendar
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.calendar")" \
+    "$WORK_DIR/system/system/preload/SCalendar/SCalendar.apk"
+
+# Samsung Voice Recorder
+# https://galaxystore.samsung.com/detail/com.sec.android.app.voicenote
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.voicenote")" \
+    "$WORK_DIR/system/system/preload/SVoiceRecorder/SVoiceRecorder.apk"
+
 sed -i "/system\/preload/d" "$WORK_DIR/configs/fs_config-system" \
     && sed -i "/system\/preload/d" "$WORK_DIR/configs/file_context-system"
 while read -r i; do

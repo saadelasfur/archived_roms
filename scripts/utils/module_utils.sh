@@ -177,10 +177,10 @@ GET_GALAXY_STORE_DOWNLOAD_URL()
     local OS
     local OUT
 
-    # Galaxy S23 Ultra EUR_OPENX, EUX CSC
-    DEVICES+=("deviceId=SM-S918B&mcc=262&mnc=01&csc=EUX")
-    # Galaxy S23 Ultra CHN_OPENX, CHC CSC
-    DEVICES+=("deviceId=SM-S9180&mcc=460&mnc=00&csc=CHC")
+    # Galaxy S23 EUR_OPENX, EUX CSC
+    DEVICES+=("deviceId=SM-S911B&mcc=262&mnc=01&csc=EUX")
+    # Galaxy S23 CHN_OPENX, CHC CSC
+    DEVICES+=("deviceId=SM-S9110&mcc=460&mnc=00&csc=CHC")
 
     OS="sdkVer="
     OS+="$(GET_PROP "system" "ro.build.version.sdk")"

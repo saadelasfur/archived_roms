@@ -121,6 +121,6 @@ for i in $BLOBS; do
     fi
 done
 
-cp -a "$FW_DIR/${MODEL}_${REGION}/.extracted" "$MODULE/.current"
+cp -fa "$FW_DIR/${MODEL}_${REGION}/.extracted" "$MODULE/.current"
 
 exit 0

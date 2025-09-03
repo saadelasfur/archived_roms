@@ -1,14 +1,9 @@
 # [
-ADD_TARGET_VNDK_APEX() {
+ADD_TARGET_VNDK_APEX()
+{
     case "$TARGET_VENDOR_API_LEVEL" in
         "30")
             ADD_TO_WORK_DIR "a73xqxx" "system_ext" "apex/com.android.vndk.v30.apex" 0 0 644 "u:object_r:system_file:s0"
-            ;;
-        "31")
-            ADD_TO_WORK_DIR "r0qxxx" "system_ext" "apex/com.android.vndk.v31.apex" 0 0 644 "u:object_r:system_file:s0"
-            ;;
-        "33")
-            ADD_TO_WORK_DIR "dm3qxxx" "system_ext" "apex/com.android.vndk.v33.apex" 0 0 644 "u:object_r:system_file:s0"
             ;;
         *)
             ABORT "No APEX blob available for VNDK $TARGET_VENDOR_API_LEVEL"
@@ -28,11 +23,13 @@ if [[ "$SOURCE_VENDOR_API_LEVEL" != "$TARGET_VENDOR_API_LEVEL" ]]; then
         :
     elif [ "$SOURCE_VENDOR_API_LEVEL" -gt "34" ] && [ "$TARGET_VENDOR_API_LEVEL" -le "34" ]; then
         ADD_TARGET_VNDK_APEX
-        sed -i '$d' "$SYS_EXT_DIR/etc/vintf/manifest.xml"
-        echo "    <vendor-ndk>" >> "$SYS_EXT_DIR/etc/vintf/manifest.xml"
-        echo "        <version>$TARGET_VENDOR_API_LEVEL</version>" >> "$SYS_EXT_DIR/etc/vintf/manifest.xml"
-        echo "    </vendor-ndk>" >> "$SYS_EXT_DIR/etc/vintf/manifest.xml"
-        echo "</manifest>" >> "$SYS_EXT_DIR/etc/vintf/manifest.xml"
+        sed -i "\$d" "$SYS_EXT_DIR/etc/vintf/manifest.xml"
+        {
+            echo "    <vendor-ndk>"
+            echo "        <version>$TARGET_VENDOR_API_LEVEL</version>"
+            echo "    </vendor-ndk>"
+            echo "</manifest>"
+        } >> "$SYS_EXT_DIR/etc/vintf/manifest.xml"
     elif [ "$SOURCE_VENDOR_API_LEVEL" -le "34" ] && [ "$TARGET_VENDOR_API_LEVEL" -gt "34" ]; then
         DELETE_FROM_WORK_DIR "system_ext" "apex/com.android.vndk.v$SOURCE_VENDOR_API_LEVEL.apex"
         sed -i -e "/vendor-ndk/d" -e "/version>/d" "$SYS_EXT_DIR/etc/vintf/manifest.xml"

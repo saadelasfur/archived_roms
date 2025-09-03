@@ -10,6 +10,8 @@
 *.so binary
 *.jar binary
 *.pk8 binary
+*.pub binary
+*.pem binary
 *.ogg binary
 *.ico binary
 *.jpg binary

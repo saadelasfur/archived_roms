@@ -1,14 +1,32 @@
-# Patched GoodLock Manager @corsicanu
-# https://github.com/corsicanu/goodlock_dump
-DOWNLOAD_FILE "https://github.com/corsicanu/goodlock_dump/raw/main/GoodLock_patched.apk" \
-    "$WORK_DIR/system/system/preload/GoodLock/GoodLock.apk"
+# Samsung Messages
+# https://galaxystore.samsung.com/detail/com.samsung.android.messaging
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.messaging")" \
+    "$WORK_DIR/system/system/preload/SMessages/SMessages.apk"
 
-# Samsung Internet Browser
-# https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser
-if [[ "$TARGET_CODENAME" != "a71" ]]; then
-    DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.sbrowser")" \
-        "$WORK_DIR/system/system/preload/SBrowser/SBrowser.apk"
-fi
+# Samsung Notes
+# https://galaxystore.samsung.com/detail/com.samsung.android.app.notes
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.notes")" \
+    "$WORK_DIR/system/system/preload/SNotes/SNotes.apk"
+
+# Samsung Calculator
+# https://galaxystore.samsung.com/detail/com.sec.android.app.popupcalculator
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.popupcalculator")" \
+    "$WORK_DIR/system/system/preload/SCalculator/SCalculator.apk"
+
+# Samsung Clock
+# https://galaxystore.samsung.com/detail/com.sec.android.app.clockpackage
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.clockpackage")" \
+    "$WORK_DIR/system/system/preload/SClock/SClock.apk"
+
+# Samsung Calendar
+# https://galaxystore.samsung.com/detail/com.samsung.android.calendar
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.calendar")" \
+    "$WORK_DIR/system/system/preload/SCalendar/SCalendar.apk"
+
+# Samsung Voice Recorder
+# https://galaxystore.samsung.com/detail/com.sec.android.app.voicenote
+DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.voicenote")" \
+    "$WORK_DIR/system/system/preload/SVoiceRecorder/SVoiceRecorder.apk"
 
 sed -i "/system\/preload/d" "$WORK_DIR/configs/fs_config-system" \
     && sed -i "/system\/preload/d" "$WORK_DIR/configs/file_context-system"

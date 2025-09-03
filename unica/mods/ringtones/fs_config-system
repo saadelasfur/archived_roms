@@ -1,0 +1,8 @@
+system 0 0 755 capabilities=0x0
+system/media 0 0 755 capabilities=0x0
+system/media/audio 0 0 755 capabilities=0x0
+system/media/audio/ringtones 0 0 755 capabilities=0x0
+system/media/audio/ringtones/SoundTheme 0 0 755 capabilities=0x0
+system/media/audio/ringtones/SoundTheme/Galaxy 0 0 755 capabilities=0x0
+system/media/audio/ringtones/SoundTheme/Galaxy/ACH_Morning_Flower.ogg 0 0 644 capabilities=0x0
+system/media/audio/ringtones/SoundTheme/Galaxy/ACH_Morning_Glory.ogg 0 0 644 capabilities=0x0

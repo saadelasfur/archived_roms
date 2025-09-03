@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
         interval: "daily"
+    ignore:
+      - dependency-name: "external/img2sdat"
 
   - package-ecosystem: "github-actions"
     directory: "/"

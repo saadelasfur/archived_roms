@@ -2,19 +2,8 @@
 RESIZE_APK()
 {
     local WEBP_RES="2400"
-    local MP4_RES="1080:-1"
+    local MP4_RES="1080:2400"
 
-    if $TARGET_HAS_QHD_DISPLAY; then
-        if [[ "$TARGET_PRODUCT_FIRST_API_LEVEL" -le 30 ]]; then
-            WEBP_RES="3200"
-        else
-            WEBP_RES="3088"
-        fi
-        MP4_RES="1440:-1"
-    fi
-
-    echo "Resize wallpaper-res.apk"
-    DECODE_APK "system" "system/priv-app/wallpaper-res/wallpaper-res.apk"
     for f in "$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res/drawable-nodpi/Wallpaper_"*.webp
     do
         cwebp -q 100 -resize $WEBP_RES $WEBP_RES "$f" -o "$(dirname "$f")/temp.webp" &> /dev/null
@@ -31,6 +20,7 @@ RESIZE_APK()
 }
 # ]
 
-ADD_TO_WORK_DIR "e1qzcx" "system" \
-    "system/priv-app/wallpaper-res/wallpaper-res.apk" 0 0 644 "u:object_r:system_file:s0"
+LOG_STEP_IN "- Resize wallpaper-res.apk"
+DECODE_APK "system" "system/priv-app/wallpaper-res/wallpaper-res.apk"
 RESIZE_APK
+LOG_STEP_OUT

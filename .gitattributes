@@ -20,7 +20,7 @@
 # ROM-specific prebuilt blobs
 prebuilts/bootable/deprecated-ota/updater binary
 prebuilts/*/*/*/** binary
-unica/mods/pif/system/bin/rezetprop binary
+unica/mods/resetprop/system/bin/rezetprop binary
 
 # Device-specific prebuilt blobs
 target/m52xq/patches/vendor/vendor/firmware/** binary

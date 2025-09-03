@@ -1,0 +1,29 @@
+From 8e28d4cc194ff9acdaa42a04481ff6d5bec1f37c Mon Sep 17 00:00:00 2001
+From: tisenu100 <103323979+tisenu100@users.noreply.github.com>
+Date: Tue, 25 Feb 2025 00:16:42 +0300
+Subject: [PATCH] Fake Device Image Handler
+
+---
+ .../aboutphone/deviceimage/DeviceImageManager$1.smali       | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/smali_classes4/com/samsung/android/settings/deviceinfo/aboutphone/deviceimage/DeviceImageManager$1.smali b/smali_classes4/com/samsung/android/settings/deviceinfo/aboutphone/deviceimage/DeviceImageManager$1.smali
+index 8f9c6c7..508f48c 100644
+--- a/smali_classes4/com/samsung/android/settings/deviceinfo/aboutphone/deviceimage/DeviceImageManager$1.smali
++++ b/smali_classes4/com/samsung/android/settings/deviceinfo/aboutphone/deviceimage/DeviceImageManager$1.smali
+@@ -323,11 +323,7 @@
+ 
+     if-eqz v0, :cond_6
+ 
+-    const-string/jumbo v0, "ril.product_code"
+-
+-    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string/jumbo v0, "SM-S911BZADEUB"
+ 
+     const-string/jumbo v1, "requestPki - model_code = "
+ 
+-- 
+2.48.1
+

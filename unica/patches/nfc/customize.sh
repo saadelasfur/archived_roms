@@ -1,18 +1,18 @@
 TARGET_FIRMWARE_PATH="$FW_DIR/$(echo -n "$TARGET_FIRMWARE" | sed 's./._.g' | rev | cut -d "_" -f2- | rev)"
 
 if [ -f "$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci.conf" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci.conf" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci.conf"
 else
     DELETE_FROM_WORK_DIR "system" "system/etc/libnfc-nci.conf"
 fi
 [ -f "$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci-NXP_SN100U.conf" ] && \
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-NXP_SN100U.conf" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-NXP_SN100U.conf"
 [ -f "$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci-NXP_PN553.conf" ] && \
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-NXP_PN553.conf" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-NXP_PN553.conf"
 [ -f "$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci-SLSI.conf" ] && \
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-SLSI.conf" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-SLSI.conf"
 [ -f "$TARGET_FIRMWARE_PATH/system/system/etc/libnfc-nci-STM_ST21.conf" ] && \
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-STM_ST21.conf" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/etc/libnfc-nci-STM_ST21.conf"
 
 TARGET_NFC_CHIPNAMES="nxpsn nxppn sec st"
 for i in $TARGET_NFC_CHIPNAMES; do
@@ -25,9 +25,9 @@ for i in $TARGET_NFC_CHIPNAMES; do
             DELETE_FROM_WORK_DIR "system" "system/lib64/libnfc_${i}_jni.so"
         fi
     elif [ -f "$TARGET_FIRMWARE_PATH/system/system/lib64/libnfc_${i}_jni.so" ]; then
-        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/app/NfcNci/lib/arm64/libnfc_${i}_jni.so" 0 0 644 "u:object_r:system_file:s0"
-        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libnfc-${i}.so" 0 0 644 "u:object_r:system_lib_file:s0"
-        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libnfc_${i}_jni.so" 0 0 644 "u:object_r:system_lib_file:s0"
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/app/NfcNci/lib/arm64/libnfc_${i}_jni.so"
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libnfc-${i}.so"
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libnfc_${i}_jni.so"
 
         # Workaround for pre-U libs
         if [[ "$TARGET_API_LEVEL" -lt 34 ]]; then
@@ -46,7 +46,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libstatslog_nfc_nxp.so" ]; then
         DELETE_FROM_WORK_DIR "system" "system/lib64/libstatslog_nfc_nxp.so"
     fi
 elif [ -f "$TARGET_FIRMWARE_PATH/system/system/lib64/libstatslog_nfc_nxp.so" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc_nxp.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc_nxp.so"
 fi
 
 if [ -f "$WORK_DIR/system/system/lib64/libstatslog_nfc.so" ]; then
@@ -56,7 +56,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libstatslog_nfc.so" ]; then
         DELETE_FROM_WORK_DIR "system" "system/lib64/libstatslog_nfc.so"
     fi
 elif [ -f "$TARGET_FIRMWARE_PATH/system/system/lib64/libstatslog_nfc.so" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc.so"
 fi
 
 if [ -f "$WORK_DIR/system/system/lib64/libstatslog_nfc_st.so" ]; then
@@ -66,7 +66,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libstatslog_nfc_st.so" ]; then
         DELETE_FROM_WORK_DIR "system" "system/lib64/libstatslog_nfc_st.so"
     fi
 elif [ -f "$TARGET_FIRMWARE_PATH/system/system/lib64/libstatslog_nfc_st.so" ]; then
-    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc_st.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE_PATH" "system" "system/lib64/libstatslog_nfc_st.so"
 fi
 
 if [[ "$SOURCE_ESE_CHIP_VENDOR" != "$TARGET_ESE_CHIP_VENDOR" ]] || \
@@ -92,10 +92,10 @@ if [[ "$SOURCE_ESE_CHIP_VENDOR" != "$TARGET_ESE_CHIP_VENDOR" ]] || \
         DELETE_FROM_WORK_DIR "system" "system/lib64/libspictrl.so"
         DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.sem@1.0.so"
         DELETE_FROM_WORK_DIR "system" "system/priv-app/SEMFactoryApp"
-        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib/hidl_tlc_payment_comm_client.so" 0 0 644 "u:object_r:system_lib_file:s0"
-        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib/libtlc_payment_spay.so" 0 0 644 "u:object_r:system_lib_file:s0"
-        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/hidl_tlc_payment_comm_client.so" 0 0 644 "u:object_r:system_lib_file:s0"
-        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libtlc_payment_spay.so" 0 0 644 "u:object_r:system_lib_file:s0"
+        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib/hidl_tlc_payment_comm_client.so"
+        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib/libtlc_payment_spay.so"
+        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/hidl_tlc_payment_comm_client.so"
+        ADD_TO_WORK_DIR "a73xqxx" "system" "system/lib64/libtlc_payment_spay.so"
     else
         FTP="
         system/framework/framework.jar/smali_classes5/com/android/server/SemService.smali

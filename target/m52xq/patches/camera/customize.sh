@@ -90,6 +90,6 @@ system/lib64/libtensorflowlite_inference_api.myfilter.camera.samsung.so
 "
 for blob in $BLOBS_LIST
 do
-    ADD_TO_WORK_DIR "a73xqxx" "system" "$blob" 0 0 644 "u:object_r:system_lib_file:s0"
+    ADD_TO_WORK_DIR "a73xqxx" "system" "$blob"
 done
 LOG_STEP_OUT

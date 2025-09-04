@@ -327,7 +327,7 @@ index 00000000..9703a41a
 +
 +    const-string v1, "ro.boot.em.model"
 +
-+    const-string v2, "SM-S711B"
++    const-string v2, "SM-G990B2"
 +
 +    invoke-static {v1, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +

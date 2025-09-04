@@ -1,8 +1,8 @@
 ADD_TO_WORK_DIR "e1qzcx" "system" \
-    "system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml" 0 0 644 "u:object_r:system_file:s0"
+    "system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml"
 
 [ ! -f "$WORK_DIR/system/system/priv-app/SAppLock/SAppLock.apk" ] \
-    && ADD_TO_WORK_DIR "e1qzcx" "system" "system/priv-app/AppLock" 0 0 755 "u:object_r:system_file:s0"
+    && ADD_TO_WORK_DIR "e1qzcx" "system" "system/priv-app/AppLock"
 
 if [ -f "$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk" ]; then
     mv -f "$WORK_DIR/system/system/priv-app/AppLock/AppLock.apk" "$WORK_DIR/system/system/priv-app/AppLock/SAppLock.apk"

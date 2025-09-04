@@ -3,7 +3,7 @@ ADD_TARGET_VNDK_APEX()
 {
     case "$TARGET_VENDOR_API_LEVEL" in
         "30")
-            ADD_TO_WORK_DIR "a73xqxx" "system_ext" "apex/com.android.vndk.v30.apex" 0 0 644 "u:object_r:system_file:s0"
+            ADD_TO_WORK_DIR "a73xqxx" "system_ext" "apex/com.android.vndk.v30.apex"
             ;;
         *)
             ABORT "No APEX blob available for VNDK $TARGET_VENDOR_API_LEVEL"

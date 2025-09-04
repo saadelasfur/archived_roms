@@ -1,8 +1,3 @@
-# Samsung Messages
-# https://galaxystore.samsung.com/detail/com.samsung.android.messaging
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.messaging")" \
-    "$WORK_DIR/system/system/preload/SMessages/SMessages.apk"
-
 # Samsung Notes
 # https://galaxystore.samsung.com/detail/com.samsung.android.app.notes
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.notes")" \
@@ -17,11 +12,6 @@ DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.popupcalcula
 # https://galaxystore.samsung.com/detail/com.sec.android.app.clockpackage
 DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.clockpackage")" \
     "$WORK_DIR/system/system/preload/SClock/SClock.apk"
-
-# Samsung Calendar
-# https://galaxystore.samsung.com/detail/com.samsung.android.calendar
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.calendar")" \
-    "$WORK_DIR/system/system/preload/SCalendar/SCalendar.apk"
 
 # Samsung Voice Recorder
 # https://galaxystore.samsung.com/detail/com.sec.android.app.voicenote

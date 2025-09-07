@@ -21,3 +21,7 @@ SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Touch_the_light.ogg"
 SET_PROP "vendor" "ro.config.ringtone_2" "ACH_Atomic_Bell.ogg"
 SET_PROP "vendor" "ro.config.notification_sound_2" "ACH_Three_Star.ogg" 
 LOG_STEP_OUT
+
+LOG_STEP_IN "- Processing \"Custom boot animation\" by @salvogiangri"
+"$SRC_DIR/unica/mods/bootanim/customize.sh"
+LOG_STEP_OUT

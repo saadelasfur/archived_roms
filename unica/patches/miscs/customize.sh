@@ -16,6 +16,13 @@ if [[ -f "$TARGET_FIRMWARE_PATH/vendor/lib64/libDualCamBokehCapture.camera.samsu
     fi
 fi
 
+# Set build related props
+SET_PROP "system" "ro.unica.version" "$ROM_VERSION"
+SET_PROP "system" "ro.unica.codename" "$ROM_CODENAME"
+if $ROM_IS_OFFICIAL; then
+    SET_PROP "system" "ro.unica.timestamp" "$ROM_BUILD_TIMESTAMP"
+fi
+
 # Enable camera cutout protection
 if [[ "$SOURCE_SUPPORT_CUTOUT_PROTECTION" != "$TARGET_SUPPORT_CUTOUT_PROTECTION" ]]; then
     DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
